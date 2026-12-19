@@ -1,0 +1,19 @@
+# Python / Node caches
+**/__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# Generated deliverables & previews (keep the skill repo clean)
+*.pptx
+*.pptm
+*.pdf
+preview/
+out/
+
+# OS & Office lock files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.env*

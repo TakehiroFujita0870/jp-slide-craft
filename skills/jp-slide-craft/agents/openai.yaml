@@ -1,0 +1,4 @@
+interface:
+  display_name: "JP Slide Craft｜日本語ビジネスPowerPoint制作"
+  short_description: "口頭で語れて一人でも読める日本語ビジネスPowerPointを設計・生成・可読性監査"
+  default_prompt: "jp-slide-craft スキルを使って、まず相手・目的・伝えたい結論を私に確認してから、見やすく編集可能な日本語PowerPointを作って。"

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="480" height="480">
+  <!-- Minimal precision chip pins -->
+  <g stroke="#2B2E30" stroke-width="4.2" stroke-linecap="round">
+    <line x1="46" y1="14" x2="46" y2="26"/>
+    <line x1="64" y1="14" x2="64" y2="26"/>
+    <line x1="82" y1="14" x2="82" y2="26"/>
+    <line x1="46" y1="102" x2="46" y2="114"/>
+    <line x1="64" y1="102" x2="64" y2="114"/>
+    <line x1="82" y1="102" x2="82" y2="114"/>
+    <line x1="14" y1="46" x2="26" y2="46"/>
+    <line x1="14" y1="64" x2="26" y2="64"/>
+    <line x1="14" y1="82" x2="26" y2="82"/>
+    <line x1="102" y1="46" x2="114" y2="46"/>
+    <line x1="102" y1="64" x2="114" y2="64"/>
+    <line x1="102" y1="82" x2="114" y2="82"/>
+  </g>
+  <!-- Outer chip body -->
+  <rect x="26" y="26" width="76" height="76" rx="16" fill="#FFFFFF" stroke="#2B2E30" stroke-width="4.4"/>
+  <!-- Soft mint inner core -->
+  <rect x="35" y="35" width="58" height="58" rx="10" fill="#F2F7F5" stroke="#C4D6CE" stroke-width="2"/>
+  <!-- Main 4-point luminous AI sparkle (warm gold-yellow) -->
+  <path d="M59 41 C61.2 54.5 67.5 60.8 81 63 C67.5 65.2 61.2 71.5 59 85 C56.8 71.5 50.5 65.2 37 63 C50.5 60.8 56.8 54.5 59 41 Z"
+        fill="#F6D860" stroke="#2B2E30" stroke-width="3.4" stroke-linejoin="round"/>
+  <!-- Secondary AI sparkle (brand deep green) -->
+  <path d="M82 43 C83 48.2 85.8 51 91 52 C85.8 53 83 55.8 82 61 C81 55.8 78.2 53 73 52 C78.2 51 81 48.2 82 43 Z"
+        fill="#20513E" stroke="#2B2E30" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>
