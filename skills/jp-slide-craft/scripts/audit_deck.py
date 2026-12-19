@@ -81,6 +81,7 @@ def audit_pptx(
     min_pt: float = 11.0,
     text_json: Path | None = None,
     strict_grid: bool = False,
+    allow_custom_bg: bool = False,
 ) -> int:
     errors: list[str] = []
     warnings: list[str] = []
@@ -96,15 +97,16 @@ def audit_pptx(
             errors.append("[NOTES] Speaker notes parts remain in PPTX (must be 0).")
 
         for name in names:
-            if name.startswith("ppt/slideMasters/slideMaster") and name.endswith(".xml"):
-                tree = ET.fromstring(zf.read(name))
-                errors.extend(check_white_bg(tree, name, required=True))
-            elif name.startswith("ppt/slideLayouts/slideLayout") and name.endswith(".xml"):
-                tree = ET.fromstring(zf.read(name))
-                errors.extend(check_white_bg(tree, name, required=False))
-            elif name.startswith("ppt/slides/slide") and name.endswith(".xml"):
-                tree = ET.fromstring(zf.read(name))
-                errors.extend(check_white_bg(tree, name, required=False))
+            if not allow_custom_bg:
+                if name.startswith("ppt/slideMasters/slideMaster") and name.endswith(".xml"):
+                    tree = ET.fromstring(zf.read(name))
+                    errors.extend(check_white_bg(tree, name, required=True))
+                elif name.startswith("ppt/slideLayouts/slideLayout") and name.endswith(".xml"):
+                    tree = ET.fromstring(zf.read(name))
+                    errors.extend(check_white_bg(tree, name, required=False))
+                elif name.startswith("ppt/slides/slide") and name.endswith(".xml"):
+                    tree = ET.fromstring(zf.read(name))
+                    errors.extend(check_white_bg(tree, name, required=False))
 
             if exclude_terms and name.endswith((".xml", ".rels")):
                 tree = ET.fromstring(zf.read(name))
@@ -259,6 +261,7 @@ def main() -> int:
     parser.add_argument("--exclude", nargs="*", default=[], help="Terms that must not appear anywhere in the deck")
     parser.add_argument("--min-pt", type=float, default=11.0, help="Minimum readable body/component font size in pt (default: 11.0)")
     parser.add_argument("--strict-grid", action="store_true", help="Warn on font sizes not on the 0.5pt grid")
+    parser.add_argument("--allow-custom-bg", action="store_true", help="Allow non-white slide backgrounds (e.g. corporate branded masters)")
     args = parser.parse_args()
     return audit_pptx(
         pptx_path=args.pptx,
@@ -266,6 +269,7 @@ def main() -> int:
         min_pt=args.min_pt,
         text_json=args.text_json,
         strict_grid=args.strict_grid,
+        allow_custom_bg=args.allow_custom_bg,
     )
 
 

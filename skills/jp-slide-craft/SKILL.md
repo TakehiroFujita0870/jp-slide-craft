@@ -2,7 +2,8 @@
 name: jp-slide-craft
 description: >-
   日本語のビジネスPowerPoint（.pptx）を「口頭で自然に語れて、後から一人でも読める」品質で設計・制作・改善・監査するスキル。
-  新規事業ピッチ、サービス紹介、経営決裁・稟議、業務マニュアル・手順書、構成図・ポジショニングマップの作成や既存スライドの品質改善に使う。
+  新規事業ピッチ、サービス紹介、経営決裁・稟議、業務マニュアル・手順書、構成図・ポジショニングマップの作成、
+  好みのテンプレート初期設定、および既存資料を読み込んで「これっぽく」再現・改善する作業に使う。
 ---
 
 # jp-slide-craft — 日本語ビジネスPowerPoint制作スキル
@@ -10,6 +11,19 @@ description: >-
 日本語のビジネス資料を、**編集可能なPowerPoint標準要素**（図形・表・グラフ・吹き出し）で一気通貫に設計・制作・監査する。
 
 ## 制作フロー（必ずこの順で進める）
+
+### 0. 初回スタイル設定・既存資料からのスタイル再現（未設定時・要望時）
+プロジェクト／作業フォルダに `style-profile.md` がまだない初回利用時、またはユーザーから **「この既存資料っぽく作りたい」「好みのテンプレートを作りたい」** と提示された場合は、[reference/onboarding.md](reference/onboarding.md) を読んで以下を実施する（すでに `style-profile.md` がある2回目以降はそれを読み込み、質問を繰り返さない）。
+
+- **既存資料（`.pptx` / `.potx`）がある場合**:
+  ```bash
+  # 配色・フォント・サイズ・レイアウトを機械抽出＋代表スライドを実画像で目視
+  python scripts/extract_style.py "<reference.pptx>" --json "<work_dir>/extracted_style.json"
+  python scripts/render_preview.py "<reference.pptx>" "<work_dir>/ref_preview"
+  # 雰囲気を引き継いだクリーンな個人用テンプレート＋プロファイルを生成（既存マスター直利用時は --use-original-master）
+  python scripts/init_template.py --from-deck "<reference.pptx>" --out "<work_dir>/my-template.potx" --profile "<work_dir>/style-profile.md"
+  ```
+- **ゼロから好みを聞く場合**: 既存テンプレ有無・アクセント色1色・フォント・トーンの3〜4点だけを聞き、`scripts/init_template.py` でユーザー専用の `.potx` と `style-profile.md` を作業フォルダへ保存する（任せる指定なら既定の [templates/default.potx](templates/default.potx) をそのまま使う）。
 
 ### 1. 制作前のヒアリング（いきなり作らない）
 新規作成や構成見直しでは、レイアウト着手前に不足点だけをまとめて1回確認する（すでに明確な点・一任された点は聞き返さない。誤字や微調整のみなら省略）。
